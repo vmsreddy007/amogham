@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amogham — Where Food Meets Tradition</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9922A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E6C4;
+    --cream: #FAF6EE;
+    --parchment: #F2E8D5;
+    --warm-white: #FDFAF4;
+    --deep-green: #2C4A2E;
+    --forest: #3D6B3F;
+    --sage: #7A9E7D;
+    --brown-deep: #3E2A14;
+    --brown-mid: #6B4C2A;
+    --brown-light: #A07850;
+    --text-dark: #2A1F0E;
+    --text-mid: #5C3D1E;
+    --text-light: #8B6B45;
+    --border: #D4B896;
+    --shadow: rgba(62, 42, 20, 0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'EB Garamond', Georgia, serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ORNAMENT */
+  .ornament-divider { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 auto; }
+  .ornament-divider .line { flex: 1; max-width: 180px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .ornament-divider .diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+  .ornament-divider .small-diamond { width: 4px; height: 4px; background: var(--gold-light); transform: rotate(45deg); flex-shrink: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,246,238,0.97); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); padding: 0 40px; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .nav-logo-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .nav-logo-brand { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--deep-green); letter-spacing: 1px; line-height: 1; display: flex; align-items: center; gap: 0; }
+  .nav-logo-brand .a-curl { font-size: 34px; font-weight: 300; color: var(--gold); font-style: italic; line-height: 1; }
+  .nav-logo-tagline { font-family: 'Lato', sans-serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--brown-light); margin-top: 2px; }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--deep-green) !important; color: var(--gold-pale) !important; padding: 10px 22px; border: 1px solid var(--deep-green); transition: all 0.3s !important; }
+  .nav-cta:hover { background: transparent !important; color: var(--deep-green) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: #1E0F04; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background-image: radial-gradient(ellipse at 20% 50%, rgba(201,146,42,0.13) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(44,74,46,0.22) 0%, transparent 50%), radial-gradient(ellipse at 50% 85%, rgba(201,146,42,0.07) 0%, transparent 40%); }
+  .hero-texture { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9922A' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-frame { position: absolute; inset: 24px; border: 1px solid rgba(201,146,42,0.22); pointer-events: none; }
+  .hero-frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(201,146,42,0.08); }
+  .corner { position: absolute; width: 44px; height: 44px; border-color: var(--gold); border-style: solid; border-width: 0; }
+  .corner-tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .corner-tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .corner-bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 40px 20px; max-width: 860px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,146,42,0.1); border: 1px solid rgba(201,146,42,0.32); padding: 7px 20px; margin-bottom: 40px; font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); }
+  .hero-logo-wrap { margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
+  .hero-svg { width: 360px; height: 108px; filter: drop-shadow(0 2px 24px rgba(201,146,42,0.28)); }
+  .hero-tagline { font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; font-style: italic; color: rgba(242,232,213,0.72); margin-bottom: 50px; line-height: 1.65; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--brown-deep); padding: 14px 38px; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; font-weight: 700; border: 2px solid var(--gold); transition: all 0.3s; display: inline-block; }
+  .btn-primary:hover { background: transparent; color: var(--gold); }
+  .btn-outline { background: transparent; color: var(--gold-pale); padding: 14px 38px; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; border: 2px solid rgba(201,146,42,0.4); transition: all 0.3s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'Lato', sans-serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(201,146,42,0.45); animation: bob 2.2s infinite; }
+  .scroll-line { width: 1px; height: 42px; background: linear-gradient(to bottom, rgba(201,146,42,0.5), transparent); }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--deep-green); padding: 20px 40px; }
+  .trust-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); }
+  .trust-item { display: flex; align-items: center; gap: 14px; padding: 4px 24px; border-right: 1px solid rgba(201,146,42,0.22); }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon { font-size: 22px; flex-shrink: 0; }
+  .trust-label { font-family: 'Lato', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); margin-bottom: 2px; }
+  .trust-value { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--gold-pale); }
+
+  /* SECTIONS */
+  section { padding: 90px 40px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 58px; }
+  .section-label { font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--brown-light); margin-bottom: 12px; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 500; color: var(--brown-deep); line-height: 1.15; margin-bottom: 14px; }
+  .section-title em { color: var(--forest); font-style: italic; }
+  .section-body { font-size: 18px; color: var(--text-mid); line-height: 1.8; max-width: 560px; margin: 0 auto; }
+
+  /* ABOUT */
+  .about-section { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; margin-top: 60px; }
+  .about-img-wrap { position: relative; }
+  .about-img-box { width: 100%; aspect-ratio: 4/5; background: linear-gradient(145deg, #3A2212 0%, #5C3820 50%, #3A2010 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .about-img-inner { width: 82%; height: 82%; background: linear-gradient(155deg, #7A5030 0%, #5A3418 100%); display: flex; align-items: center; justify-content: center; }
+  .food-art { text-align: center; }
+  .food-art .ico { font-size: 66px; display: block; margin-bottom: 10px; }
+  .food-art p { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: rgba(242,232,213,0.4); letter-spacing: 2px; }
+  .about-accent { position: absolute; bottom: -18px; right: -18px; width: 55%; aspect-ratio: 1; background: var(--gold-pale); z-index: -1; border: 1px solid var(--border); }
+  .about-label { position: absolute; bottom: 22px; left: -18px; background: var(--deep-green); color: var(--gold-pale); padding: 14px 18px; font-family: 'Cormorant Garamond', serif; font-size: 14px; font-style: italic; }
+  .about-text .section-label { text-align: left; }
+  .about-text .section-title { text-align: left; font-size: 38px; }
+  .about-text .section-body { text-align: left; margin: 0 0 20px; max-width: none; }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .pillar { padding: 20px; border: 1px solid var(--border); background: var(--parchment); }
+  .pillar-icon { font-size: 22px; margin-bottom: 7px; }
+  .pillar-name { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--deep-green); text-transform: uppercase; margin-bottom: 5px; }
+  .pillar-desc { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+  /* MENU */
+  .menu-section { background: var(--parchment); position: relative; overflow: hidden; }
+  .menu-section::before { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+  .menu-tabs { display: flex; justify-content: center; gap: 0; margin-bottom: 48px; border: 1px solid var(--border); width: fit-content; margin-left: auto; margin-right: auto; }
+  .menu-tab { padding: 13px 30px; font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; background: transparent; border: none; color: var(--text-light); border-right: 1px solid var(--border); transition: all 0.3s; }
+  .menu-tab:last-child { border-right: none; }
+  .menu-tab.active { background: var(--deep-green); color: var(--gold-pale); }
+  .menu-tab:hover:not(.active) { background: var(--cream); color: var(--text-dark); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .menu-card { background: var(--warm-white); border: 1px solid var(--border); padding: 28px 24px; position: relative; transition: all 0.3s; }
+  .menu-card:hover { box-shadow: 0 8px 32px var(--shadow); transform: translateY(-2px); }
+  .menu-card-cat { font-family: 'Lato', sans-serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+  .menu-card-name { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 600; color: var(--brown-deep); margin-bottom: 8px; line-height: 1.2; }
+  .menu-card-desc { font-size: 14px; color: var(--text-light); line-height: 1.65; margin-bottom: 14px; }
+  .menu-card-price { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--forest); }
+  .menu-card-tag { position: absolute; top: 14px; right: 14px; background: var(--deep-green); color: var(--gold-pale); font-family: 'Lato', sans-serif; font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 8px; }
+  .veg-dot { display: inline-block; width: 9px; height: 9px; background: var(--forest); border-radius: 50%; margin-right: 5px; vertical-align: middle; border: 1.5px solid var(--deep-green); }
+
+  /* DINING */
+  .dining-section { background: var(--brown-deep); color: var(--gold-pale); }
+  .dining-section .section-label { color: var(--sage); }
+  .dining-section .section-title { color: var(--gold-pale); }
+  .dining-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 56px; background: rgba(201,146,42,0.08); border: 1px solid rgba(201,146,42,0.18); }
+  .dining-card { padding: 42px 30px; background: rgba(30,16,4,0.65); text-align: center; transition: background 0.4s; }
+  .dining-card:hover { background: rgba(30,16,4,0.45); }
+  .dining-card-icon { font-size: 34px; margin-bottom: 18px; display: block; }
+  .dining-card-title { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .dining-card-text { font-family: 'EB Garamond', serif; font-size: 16px; color: rgba(242,232,213,0.6); line-height: 1.7; }
+  .dining-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; margin-top: 56px; padding-top: 48px; border-top: 1px solid rgba(201,146,42,0.18); }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 50px; font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(201,146,42,0.45); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--warm-white); }
+  .test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 50px; }
+  .test-card { background: var(--parchment); border: 1px solid var(--border); padding: 32px 26px; position: relative; }
+  .test-card::before { content:'\201C'; position:absolute; top:12px; left:18px; font-family:'Cormorant Garamond',serif; font-size:84px; color:rgba(201,146,42,0.18); line-height:1; }
+  .test-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .test-text { font-family: 'EB Garamond', serif; font-size: 16px; font-style: italic; color: var(--text-mid); line-height: 1.78; margin-bottom: 18px; }
+  .test-author { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); border-top: 1px solid var(--border); padding-top: 13px; }
+  .google-badge { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 1px solid var(--border); padding: 12px 22px; margin: 38px auto 0; font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 1.5px; color: var(--text-mid); width: fit-content; }
+  .g-stars { color: var(--gold); font-size: 16px; }
+
+  /* SERVICES */
+  .services-section { background: var(--cream); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 50px; }
+  .svc-card { text-align: center; padding: 44px 28px; border: 1px solid var(--border); background: var(--warm-white); transition: all 0.3s; position: relative; overflow: hidden; }
+  .svc-card::after { content:''; position:absolute; bottom:0;left:0;right:0; height:3px; background:var(--gold); transform:scaleX(0); transition:transform 0.3s; }
+  .svc-card:hover::after { transform: scaleX(1); }
+  .svc-card:hover { box-shadow: 0 8px 32px var(--shadow); }
+  .svc-icon { font-size: 40px; margin-bottom: 18px; display: block; }
+  .svc-title { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--deep-green); margin-bottom: 12px; }
+  .svc-desc { font-size: 16px; color: var(--text-light); line-height: 1.7; }
+
+  /* LOCATION */
+  .location-section { background: var(--parchment); }
+  .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 50px; }
+  .loc-address { background: var(--deep-green); color: var(--gold-pale); padding: 34px; margin-bottom: 22px; position: relative; }
+  .loc-address::after { content:''; position:absolute; top:8px;left:8px;right:-8px;bottom:-8px; border:1px solid var(--border); z-index:-1; }
+  .loc-address h3 { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--sage); margin-bottom:12px; }
+  .loc-address p { font-family:'Cormorant Garamond',serif; font-size:21px; line-height:1.7; }
+  .loc-details { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .loc-detail { padding: 16px; background: var(--warm-white); border: 1px solid var(--border); }
+  .loc-detail-label { font-family:'Lato',sans-serif; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .loc-detail-value { font-family:'EB Garamond',serif; font-size:16px; color:var(--text-dark); }
+  .loc-map { border: 1px solid var(--border); overflow: hidden; }
+  .loc-map iframe { width:100%; height:400px; border:none; display:block; }
+  .map-cta { padding: 16px 20px; background: var(--deep-green); display: flex; align-items: center; justify-content: space-between; }
+  .map-cta span { font-family:'Lato',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--sage); }
+  .map-cta a { font-family:'Lato',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); text-decoration:none; border:1px solid var(--gold); padding:8px 18px; transition:all 0.3s; }
+  .map-cta a:hover { background:var(--gold); color:var(--brown-deep); }
+
+  /* FOOTER */
+  footer { background: #160C02; padding: 68px 40px 28px; color: rgba(242,232,213,0.55); }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(201,146,42,0.12); }
+  .footer-brand-name { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:500; color:var(--gold-pale); display:flex; align-items:center; }
+  .footer-brand-name .a-curl { font-size:38px; font-weight:300; color:var(--gold); font-style:italic; }
+  .footer-tagline-sm { font-family:'Lato',sans-serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--sage); margin-bottom:18px; margin-top:2px; }
+  .footer-brand-desc { font-size:15px; line-height:1.75; color:rgba(242,232,213,0.45); max-width:280px; }
+  .footer-col h4 { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:9px; font-size:14px; color:rgba(242,232,213,0.45); transition:color 0.2s; }
+  .footer-col ul li:hover { color:var(--gold-pale); }
+  .footer-col ul li a { color:inherit; text-decoration:none; }
+  .footer-contact-item { display:flex; gap:10px; margin-bottom:13px; font-size:14px; color:rgba(242,232,213,0.45); line-height:1.5; }
+  .footer-bottom { padding-top:22px; display:flex; align-items:center; justify-content:space-between; }
+  .footer-copy { font-family:'Lato',sans-serif; font-size:11px; letter-spacing:1px; color:rgba(242,232,213,0.25); }
+  .footer-rating { font-family:'Lato',sans-serif; font-size:11px; color:rgba(201,146,42,0.5); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .hero-content > * { animation: fadeInUp 0.85s ease forwards; opacity: 0; }
+  .hero-badge { animation-delay: 0.1s; }
+  .hero-logo-wrap { animation-delay: 0.3s; }
+  .hero-tagline { animation-delay: 0.5s; }
+  .hero-sub { animation-delay: 0.65s; }
+  .hero-actions { animation-delay: 0.8s; }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .trust-inner { grid-template-columns: repeat(2,1fr); }
+    .trust-item:nth-child(2) { border-right:none; }
+    .about-grid,.loc-grid { grid-template-columns:1fr; gap:40px; }
+    .menu-panel.active { grid-template-columns:1fr 1fr; }
+    .dining-grid { grid-template-columns:1fr; }
+    .test-grid,.svc-grid { grid-template-columns:1fr; }
+    .dining-stats { grid-template-columns:repeat(2,1fr); }
+    .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+    nav { padding:0 20px; }
+    .nav-links { gap:18px; }
+  }
+  @media(max-width:600px) {
+    section { padding:60px 20px; }
+    .section-title { font-size:32px; }
+    .menu-panel.active { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr; gap:30px; }
+    .hero-svg { width:270px; height:82px; }
+    nav { padding:0 16px; }
+    .nav-links { display:none; }
+    .trust-inner { grid-template-columns:repeat(2,1fr); }
+    .pillars { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" style="text-decoration:none;">
+      <div class="nav-logo-text">
+        <div class="nav-logo-brand"><span class="a-curl">A</span><span>mogham</span></div>
+        <div class="nav-logo-tagline">Where Food Meets Tradition</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#location" class="nav-cta">Visit Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-frame">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.5 Google Rating &nbsp;·&nbsp; 1,400+ Reviews &nbsp;·&nbsp; Brodipet, Guntur</div>
+
+    <!-- Logo SVG — curly script A + mogham, matching brand style -->
+    <div class="hero-logo-wrap">
+      <svg class="hero-svg" viewBox="0 0 420 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Floral / leaf embellishment (left side, mirrors the logo) -->
+        <g transform="translate(6,8)">
+          <path d="M42 58 C34 42,18 26,28 10 C38 -4,54 16,46 32 C42 40,35 44,42 58Z" fill="none" stroke="#C9922A" stroke-width="1.3" opacity="0.85"/>
+          <path d="M27 19 C20 9,6 13,11 23 C16 32,30 27,27 19Z" fill="#7A9E7D" opacity="0.9"/>
+          <path d="M42 23 C48 11,62 15,56 26 C50 35,37 30,42 23Z" fill="#7A9E7D" opacity="0.8"/>
+          <path d="M20 40 C12 32,2 38,8 47 C14 54,24 49,20 40Z" fill="#7A9E7D" opacity="0.72"/>
+          <path d="M46 44 C54 36,64 42,58 51 C52 57,42 53,46 44Z" fill="#7A9E7D" opacity="0.72"/>
+          <circle cx="34" cy="7" r="2.8" fill="#C9922A" opacity="0.85"/>
+          <circle cx="27" cy="5" r="1.8" fill="#C9922A" opacity="0.6"/>
+          <circle cx="40" cy="4" r="1.5" fill="#C9922A" opacity="0.5"/>
+        </g>
+        <!-- Large decorative curly A (script style) -->
+        <g transform="translate(44,4)">
+          <path d="M56 84 C56 84,10 92,3 60 C-4 28,20 3,50 6 C80 9,94 38,76 60 C63 74,46 70,42 56 C38 42,48 29,60 31 C72 33,75 49,66 56"
+                fill="none" stroke="#C9922A" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M60 31 C66 26,77 29,79 40" fill="none" stroke="#C9922A" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M28 90 C38 98,56 98,66 90" fill="none" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+        </g>
+        <!-- "mogham" in classic serif -->
+        <text x="146" y="76" font-family="'Cormorant Garamond',Georgia,serif" font-size="56" font-weight="400" fill="#FAF6EE" letter-spacing="0.5">mogham</text>
+      </svg>
+    </div>
+
+    <div class="hero-tagline">Pure Vegetarian · Guntur, Andhra Pradesh</div>
+    <div class="hero-sub">Freshly prepared traditional fare, crafted with care<br>and served with the warmth of Indian hospitality.</div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="#location" class="btn-outline">Get Directions</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Explore</div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">⭐</span><div><div class="trust-label">Google Rating</div><div class="trust-value">4.5 / 5 Stars</div></div></div>
+    <div class="trust-item"><span class="trust-icon">🌿</span><div><div class="trust-label">Cuisine</div><div class="trust-value">Pure Vegetarian</div></div></div>
+    <div class="trust-item"><span class="trust-icon">📍</span><div><div class="trust-label">Location</div><div class="trust-value">Brodipet, Guntur</div></div></div>
+    <div class="trust-item"><span class="trust-icon">💰</span><div><div class="trust-label">Average Spend</div><div class="trust-value">₹200 – ₹400</div></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">Rooted in Tradition,<br><em>Nourished by Nature</em></h2>
+      <div class="ornament-divider" style="margin-top:20px;"><div class="line"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-box">
+          <div class="about-img-inner">
+            <div class="food-art"><span class="ico">🍛</span><p>Traditional Recipes</p></div>
+          </div>
+        </div>
+        <div class="about-accent"></div>
+        <div class="about-label">Est. in Brodipet, Guntur</div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">Pure Vegetarian Heritage</span>
+        <h2 class="section-title">Where Every Meal Carries a Story</h2>
+        <p class="section-body">At Amogham, we believe food is more than sustenance — it is tradition, culture, and memory on a plate. Nestled in the heart of Brodipet, Guntur, our kitchen draws from the rich culinary heritage of Andhra Pradesh, serving pure vegetarian meals prepared fresh each morning with the finest ingredients.</p>
+        <p class="section-body" style="margin-top:14px;">From the first idli of the morning to the last meal of the day, every dish at Amogham is a testament to authentic South Indian cooking — flavourful, wholesome, and made with love.</p>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-icon">🌾</div><div class="pillar-name">Fresh Daily</div><div class="pillar-desc">Prepared fresh every morning with quality ingredients.</div></div>
+          <div class="pillar"><div class="pillar-icon">🙏</div><div class="pillar-name">100% Vegetarian</div><div class="pillar-desc">Strictly pure vegetarian. No compromise, ever.</div></div>
+          <div class="pillar"><div class="pillar-icon">🏡</div><div class="pillar-name">Warm Hospitality</div><div class="pillar-desc">A welcoming space for families and all guests.</div></div>
+          <div class="pillar"><div class="pillar-icon">📜</div><div class="pillar-name">Traditional Recipes</div><div class="pillar-desc">Authentic Andhra flavours, time-tested and cherished.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Our Offerings</span>
+      <h2 class="section-title">The <em>Amogham</em> Menu</h2>
+      <p class="section-body" style="margin-top:12px;">Pure vegetarian fare, lovingly prepared from traditional recipes of Andhra Pradesh.</p>
+      <div class="ornament-divider" style="margin-top:24px;"><div class="line"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showMenu('tiffin',this)">Morning Tiffins</button>
+      <button class="menu-tab" onclick="showMenu('meals',this)">Main Meals</button>
+      <button class="menu-tab" onclick="showMenu('specials',this)">Specials</button>
+    </div>
+
+    <div class="menu-panel active" id="menu-tiffin">
+      <div class="menu-card"><div class="menu-card-tag">Bestseller</div><div class="menu-card-cat"><span class="veg-dot"></span>Tiffin Classic</div><div class="menu-card-name">Idli Sambar</div><div class="menu-card-desc">Soft, fluffy steamed rice cakes with fragrant lentil sambar and fresh coconut chutney — the quintessential South Indian morning.</div><div class="menu-card-price">₹ 50 – 70</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Morning Comfort</div><div class="menu-card-name">Ven Pongal</div><div class="menu-card-desc">Rice and moong dal tempered with ghee, black pepper, cumin, and cashews. Warm, nourishing, and deeply satisfying.</div><div class="menu-card-price">₹ 60 – 80</div></div>
+      <div class="menu-card"><div class="menu-card-tag">Popular</div><div class="menu-card-cat"><span class="veg-dot"></span>Crispy Favourite</div><div class="menu-card-name">Masala Dosa</div><div class="menu-card-desc">Golden-crisp crepe filled with spiced potato masala, served with sambar and three chutneys — a timeless classic.</div><div class="menu-card-price">₹ 70 – 90</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Steamed Classic</div><div class="menu-card-name">Upma</div><div class="menu-card-desc">Roasted semolina with vegetables, mustard seeds, and curry leaves — a simple, hearty breakfast that feels like home.</div><div class="menu-card-price">₹ 40 – 60</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Andhra Specialty</div><div class="menu-card-name">Pesarattu</div><div class="menu-card-desc">Andhra's signature green moong dosa — crispy, nutritious, served with ginger chutney. A uniquely regional gem.</div><div class="menu-card-price">₹ 60 – 80</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Sweet Start</div><div class="menu-card-name">Kesari Bath</div><div class="menu-card-desc">Saffron-tinted semolina halwa with ghee, cardamom, and dry fruits — a sweet blessing to begin your morning.</div><div class="menu-card-price">₹ 35 – 50</div></div>
+    </div>
+
+    <div class="menu-panel" id="menu-meals">
+      <div class="menu-card"><div class="menu-card-tag">Signature</div><div class="menu-card-cat"><span class="veg-dot"></span>Full Meal</div><div class="menu-card-name">Vegetarian Thali</div><div class="menu-card-desc">A generous spread — rice, dal, sambar, rasam, two curries, papad, pickle, and dessert. Complete and wholesome.</div><div class="menu-card-price">₹ 120 – 180</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>North Meets South</div><div class="menu-card-name">Stuffed Paratha</div><div class="menu-card-desc">Whole wheat flatbreads stuffed with aloo, paneer, or dal — served with fresh curd and pickle. Hearty and wholesome.</div><div class="menu-card-price">₹ 60 – 100</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Andhra Favourite</div><div class="menu-card-name">Pulihora</div><div class="menu-card-desc">Tamarind rice with peanuts, red chillies, and curry leaves — tangy, bold, and unmistakably Andhra.</div><div class="menu-card-price">₹ 70 – 90</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Comfort Bowl</div><div class="menu-card-name">Dal Tadka with Rice</div><div class="menu-card-desc">Slow-cooked lentils finished with a temper of garlic, cumin, and dried chilli in ghee. Served with steamed rice.</div><div class="menu-card-price">₹ 90 – 120</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Traditional</div><div class="menu-card-name">Sambar Rice</div><div class="menu-card-desc">Freshly prepared sambar gently mixed with soft rice, topped with a generous spoonful of ghee — soul food.</div><div class="menu-card-price">₹ 80 – 100</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Festive Special</div><div class="menu-card-name">Sweet Pongal</div><div class="menu-card-desc">Rice and jaggery with cardamom, ghee, and cashews — luscious, ceremonious, and traditionally auspicious.</div><div class="menu-card-price">₹ 55 – 75</div></div>
+    </div>
+
+    <div class="menu-panel" id="menu-specials">
+      <div class="menu-card"><div class="menu-card-tag">Chef's Pick</div><div class="menu-card-cat"><span class="veg-dot"></span>Weekend Special</div><div class="menu-card-name">Bisi Bele Bath</div><div class="menu-card-desc">One-pot rice, lentils, and vegetables in a fragrant spice blend, finished with ghee and cashews. A hug in a bowl.</div><div class="menu-card-price">₹ 100 – 130</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Andhra Staple</div><div class="menu-card-name">Gongura Pachadi</div><div class="menu-card-desc">Andhra's beloved sorrel-leaf chutney tempered with spices — tangy, bold, and unmistakably regional.</div><div class="menu-card-price">₹ 30 – 50</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Cool &amp; Fresh</div><div class="menu-card-name">Curd Rice</div><div class="menu-card-desc">Cooling curd with soft rice, tempered with mustard, curry leaves, and ginger — the perfect end to any South Indian meal.</div><div class="menu-card-price">₹ 60 – 80</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Morning Delight</div><div class="menu-card-name">Medu Vada</div><div class="menu-card-desc">Crispy fried urad dal doughnuts with a soft interior, served hot with coconut chutney and sambar.</div><div class="menu-card-price">₹ 45 – 65</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Traditional Drink</div><div class="menu-card-name">Filter Coffee</div><div class="menu-card-desc">Strong, aromatic South Indian filter coffee served in a davara tumbler — the true ritual of the South.</div><div class="menu-card-price">₹ 20 – 35</div></div>
+      <div class="menu-card"><div class="menu-card-cat"><span class="veg-dot"></span>Refreshing</div><div class="menu-card-name">Majjiga (Buttermilk)</div><div class="menu-card-desc">Freshly churned spiced buttermilk with ginger, green chilli, and curry leaves — the classic Andhra coolant.</div><div class="menu-card-price">₹ 20 – 30</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING EXPERIENCE -->
+<section class="dining-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">The Ambience</span>
+      <h2 class="section-title" style="color:var(--gold-pale);">A Space That Feels<br><em style="color:var(--gold);">Like Coming Home</em></h2>
+      <div class="ornament-divider" style="margin-top:20px;"><div class="line" style="background:linear-gradient(to right,transparent,rgba(201,146,42,0.4),transparent);"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line" style="background:linear-gradient(to right,transparent,rgba(201,146,42,0.4),transparent);"></div></div>
+    </div>
+    <div class="dining-grid">
+      <div class="dining-card"><span class="dining-card-icon">🏮</span><div class="dining-card-title">Warm Interiors</div><div class="dining-card-text">Classic décor with warm lighting, indoor plants, and traditional accents that create a calm, welcoming atmosphere.</div></div>
+      <div class="dining-card"><span class="dining-card-icon">🪑</span><div class="dining-card-title">Comfortable Seating</div><div class="dining-card-text">Clean, well-maintained dining space with comfortable seating for individuals, families, and groups.</div></div>
+      <div class="dining-card"><span class="dining-card-icon">🌿</span><div class="dining-card-title">Natural Freshness</div><div class="dining-card-text">Thoughtfully placed indoor greenery brings life and freshness to the dining environment — calm and beautiful.</div></div>
+      <div class="dining-card"><span class="dining-card-icon">🍽️</span><div class="dining-card-title">Self-Service Style</div><div class="dining-card-text">Our efficient self-service model keeps things quick and convenient while preserving the quality of a sit-down meal.</div></div>
+      <div class="dining-card"><span class="dining-card-icon">☀️</span><div class="dining-card-title">All-Day Dining</div><div class="dining-card-text">From early morning tiffins to afternoon meals — Amogham is open throughout the day to serve you.</div></div>
+      <div class="dining-card"><span class="dining-card-icon">🧹</span><div class="dining-card-title">Spotless Hygiene</div><div class="dining-card-text">Strict hygiene standards at every step — from kitchen to table — so you dine with complete peace of mind.</div></div>
+    </div>
+    <div class="dining-stats">
+      <div class="stat"><div class="stat-num">4.5</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">1400<span style="font-size:28px">+</span></div><div class="stat-label">Happy Reviews</div></div>
+      <div class="stat"><div class="stat-num">100<span style="font-size:28px">%</span></div><div class="stat-label">Pure Vegetarian</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Years of Tradition</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">What Our Guests Say</span>
+      <h2 class="section-title">Voices of <em>Tradition</em></h2>
+      <p class="section-body" style="margin-top:12px;">Over 1,400 guests have shared their love for Amogham. Here are a few of their stories.</p>
+      <div class="ornament-divider" style="margin-top:24px;"><div class="line"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">The idli and pongal here are absolutely outstanding. Freshly made every morning — you can taste the care in each preparation. This has become my go-to breakfast spot in Guntur.</div><div class="test-author">Ramesh K. &nbsp;·&nbsp; Regular Guest</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">A true gem for pure vegetarian food in Brodipet. The thali is wholesome and deeply authentic. The ambience is clean and comfortable — feels like dining at home. Highly recommended!</div><div class="test-author">Priya S. &nbsp;·&nbsp; Google Review</div></div>
+      <div class="test-card"><div class="test-stars">★★★★½</div><div class="test-text">Amogham brings the warmth of traditional Andhra cooking to every plate. The pesarattu with ginger chutney is extraordinary. Welcoming space and efficient service. Will always return.</div><div class="test-author">Venkat R. &nbsp;·&nbsp; Local Foodie</div></div>
+    </div>
+    <div class="google-badge"><span class="g-stars">★</span> Rated 4.5 on Google &nbsp;·&nbsp; 1,400+ Reviews &nbsp;·&nbsp; Brodipet, Guntur</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">How We Serve You</span>
+      <h2 class="section-title">Dining <em>Your Way</em></h2>
+      <div class="ornament-divider" style="margin-top:20px;"><div class="line"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">🏠</span><div class="svc-title">Dine In</div><div class="svc-desc">Enjoy your meal in our warm, comfortable dining space. Experience the full Amogham ambience — fresh food, clean interiors, and unhurried hospitality.</div></div>
+      <div class="svc-card"><span class="svc-icon">🚗</span><div class="svc-title">Drive-Through</div><div class="svc-desc">In a hurry? Our drive-through option lets you collect freshly prepared food without stepping out. Quick, convenient, and just as delicious.</div></div>
+      <div class="svc-card"><span class="svc-icon">📱</span><div class="svc-title">Online Ordering</div><div class="svc-desc">Order ahead online. Pick your favourites, place your order, and arrive to find your meal freshly prepared and waiting for you.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Visit <em>Amogham</em></h2>
+      <p class="section-body" style="margin-top:12px;">Located in the heart of Brodipet — easily accessible and always welcoming.</p>
+      <div class="ornament-divider" style="margin-top:24px;"><div class="line"></div><div class="small-diamond"></div><div class="diamond"></div><div class="small-diamond"></div><div class="line"></div></div>
+    </div>
+    <div class="loc-grid">
+      <div>
+        <div class="loc-address">
+          <h3>📍 Our Address</h3>
+          <p>Ground Floor, Baker Compound,<br>Brodipet, Guntur,<br>Andhra Pradesh</p>
+        </div>
+        <div class="loc-details">
+          <div class="loc-detail"><div class="loc-detail-label">Timing</div><div class="loc-detail-value">7:00 AM – 9:00 PM</div></div>
+          <div class="loc-detail"><div class="loc-detail-label">Open</div><div class="loc-detail-value">All Days of Week</div></div>
+          <div class="loc-detail"><div class="loc-detail-label">Avg. Spend</div><div class="loc-detail-value">₹200 – ₹400</div></div>
+          <div class="loc-detail"><div class="loc-detail-label">Cuisine</div><div class="loc-detail-value">Pure Vegetarian</div></div>
+          <div class="loc-detail" style="grid-column:span 2;"><div class="loc-detail-label">Services Available</div><div class="loc-detail-value">Dine-in · Drive-Through · Online Order</div></div>
+        </div>
+        <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="https://maps.google.com/?q=Amogham+Brodipet+Guntur+Andhra+Pradesh" target="_blank" class="btn-primary" style="font-size:10px;padding:12px 24px;">Get Directions</a>
+          <a href="#menu" class="btn-outline" style="font-size:10px;padding:12px 24px;border-color:var(--border);color:var(--text-mid);">View Menu</a>
+        </div>
+      </div>
+      <div class="loc-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.9895!2d80.4365!3d16.3009!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a75cee5a66505%3A0x44dc22c5d85a96e1!2sBrodipet%2C+Guntur%2C+Andhra+Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Amogham - Brodipet Guntur">
+        </iframe>
+        <div class="map-cta">
+          <span>📍 Brodipet, Guntur</span>
+          <a href="https://maps.google.com/?q=Amogham+Brodipet+Guntur+Andhra+Pradesh" target="_blank">Open in Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name"><span class="a-curl">A</span><span>mogham</span></div>
+        <div class="footer-tagline-sm">Where Food Meets Tradition</div>
+        <p class="footer-brand-desc">A pure vegetarian restaurant in Brodipet, Guntur, dedicated to serving authentic South Indian and Andhra cuisine with warmth, freshness, and tradition.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu Highlights</h4>
+        <ul>
+          <li>Idli &amp; Pongal</li>
+          <li>Masala Dosa</li>
+          <li>Vegetarian Thali</li>
+          <li>Pesarattu</li>
+          <li>Filter Coffee</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact &amp; Visit</h4>
+        <div class="footer-contact-item"><span>📍</span><span>Ground Floor, Baker Compound, Brodipet, Guntur, AP</span></div>
+        <div class="footer-contact-item"><span>🕐</span><span>7:00 AM – 9:00 PM · All Days</span></div>
+        <div class="footer-contact-item"><span>⭐</span><span>4.5 Stars · 1,400+ Google Reviews</span></div>
+        <div style="margin-top:18px;">
+          <a href="https://maps.google.com/?q=Amogham+Brodipet+Guntur" target="_blank" class="btn-outline" style="font-size:10px;padding:10px 18px;border-color:rgba(201,146,42,0.28);color:rgba(201,146,42,0.65);">Get Directions ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Amogham Restaurant · Brodipet, Guntur · All Rights Reserved</div>
+      <div class="footer-rating">⭐ 4.5 &nbsp;|&nbsp; Pure Vegetarian &nbsp;|&nbsp; Guntur's Favourite</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showMenu(panel, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('menu-' + panel).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll-triggered reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.menu-card, .test-card, .svc-card, .pillar, .dining-card, .trust-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity 0.65s ease, transform 0.65s ease, box-shadow 0.3s';
+  observer.observe(el);
+});
+
+// Nav shadow on scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow =
+    window.scrollY > 80 ? '0 2px 20px rgba(62,42,20,0.1)' : 'none';
+});
+</script>
+</body>
+</html>
